@@ -1,5 +1,7 @@
 # Course Notes Q&A (RAG with citations)
 
+[![tests](https://github.com/berkesencan10/course-notes-rag/actions/workflows/tests.yml/badge.svg)](https://github.com/berkesencan10/course-notes-rag/actions/workflows/tests.yml)
+
 Ask questions about your lecture PDFs and get answers that cite the **file and page** they came from. If the notes do not cover the question, the system says so instead of guessing. Built for students who want to study from their own slides and check every answer against the source.
 
 A small end-to-end LLM project: PDF extraction, retrieval with a local vector store, answer generation with the Claude API, a tool-calling agent with structured JSON output, and an evaluation harness. Built with AI assistance (Claude). Most design decisions were checked with the eval harness, and the pure logic is covered by offline unit tests.
@@ -107,6 +109,8 @@ Unit tests cover the logic that does not need the Claude API: splitting text int
 ```
 pytest
 ```
+
+The same tests run automatically on every push and pull request with GitHub Actions, on Python 3.12 and 3.13 (`.github/workflows/tests.yml`). No API key is needed in CI.
 
 These tests check the code around the model. Answer quality is measured separately by the eval harness below, which calls the API.
 
